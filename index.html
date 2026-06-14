@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Candidature — Daemon Uzumaki</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700&family=IM+Fell+English+SC&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --crimson:   #C0152A;
+    --ink:       #0D0805;
+    --parchment: #F5EFE6;
+    --mist:      #9B8C80;
+    --gold:      #C9932A;
+    --white:     #FDFAF6;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--ink);
+    color: var(--parchment);
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+  body::before {
+    content:'';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 80% at 50% 50%, rgba(192,21,42,0.04) 0%, transparent 70%),
+      repeating-conic-gradient(from 0deg at 50% 50%,
+        transparent 0deg, transparent 25deg,
+        rgba(192,21,42,0.015) 25deg, rgba(192,21,42,0.015) 26deg);
+    pointer-events: none; z-index: 0;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative; min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 40px 20px;
+    overflow: hidden; z-index: 1;
+  }
+  .hero-spiral {
+    position: absolute; width: 700px; height: 700px;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.07;
+    animation: slow-spin 60s linear infinite;
+  }
+  @keyframes slow-spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+  .clan-tag {
+    font-family: 'Cinzel', serif; font-size: 0.7rem;
+    letter-spacing: 0.4em; color: var(--crimson);
+    text-transform: uppercase; margin-bottom: 24px;
+    opacity: 0; animation: fadein 1s 0.3s forwards;
+  }
+  .hero h1 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(2.6rem, 7vw, 5.5rem); font-weight: 900;
+    line-height: 1.05; color: var(--white);
+    text-shadow: 0 0 60px rgba(192,21,42,0.5), 0 2px 4px rgba(0,0,0,0.8);
+    opacity: 0; animation: fadein 1s 0.6s forwards;
+  }
+  .hero h1 span { color: var(--crimson); }
+  .hero-sub {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.75rem, 2vw, 1rem);
+    letter-spacing: 0.35em; color: var(--mist);
+    margin-top: 18px; text-transform: uppercase;
+    opacity: 0; animation: fadein 1s 0.9s forwards;
+  }
+  .hero-divider {
+    width: 120px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--crimson), transparent);
+    margin: 32px auto; opacity: 0; animation: fadein 1s 1.1s forwards;
+  }
+  .hero-badges {
+    display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+    opacity: 0; animation: fadein 1s 1.3s forwards;
+  }
+  .badge {
+    border: 1px solid rgba(192,21,42,0.4); border-radius: 3px;
+    padding: 6px 18px; font-family: 'Cinzel', serif;
+    font-size: 0.68rem; letter-spacing: 0.25em;
+    color: var(--mist); text-transform: uppercase;
+    background: rgba(192,21,42,0.06);
+  }
+  .scroll-hint {
+    position: absolute; bottom: 32px;
+    font-family: 'Cinzel', serif; font-size: 0.6rem;
+    letter-spacing: 0.4em; color: var(--crimson); text-transform: uppercase;
+    opacity: 0; animation: fadein 1s 2s forwards, pulse 2.5s 2.5s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+  @keyframes fadein { to { opacity: 1; } }
+
+  /* LAYOUT */
+  section {
+    position: relative; z-index: 1;
+    max-width: 860px; margin: 0 auto; padding: 80px 28px;
+  }
+  .section-eyebrow {
+    font-family: 'Cinzel', serif; font-size: 0.65rem;
+    letter-spacing: 0.45em; color: var(--crimson);
+    text-transform: uppercase; margin-bottom: 10px; display: block;
+  }
+  .section-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.4rem, 3.5vw, 2.2rem); font-weight: 700;
+    color: var(--white); margin-bottom: 36px; line-height: 1.2;
+  }
+  .section-rule { width: 60px; height: 2px; background: var(--crimson); margin-bottom: 36px; }
+
+  /* IDENTITY GRID */
+  .identity-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1px; background: rgba(192,21,42,0.15);
+    border: 1px solid rgba(192,21,42,0.2); border-radius: 4px; overflow: hidden;
+  }
+  .id-cell { background: rgba(13,8,5,0.85); padding: 20px 24px; }
+  .id-label {
+    font-family: 'Cinzel', serif; font-size: 0.6rem;
+    letter-spacing: 0.35em; color: var(--crimson);
+    text-transform: uppercase; margin-bottom: 6px;
+  }
+  .id-value { font-family: 'IM Fell English SC', serif; font-size: 1.05rem; color: var(--white); }
+
+  /* PROSE */
+  .chapter { margin-bottom: 52px; }
+  .chapter:last-child { margin-bottom: 0; }
+  .chapter-title {
+    font-family: 'Cinzel', serif; font-size: 0.85rem; font-weight: 700;
+    letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase;
+    margin-bottom: 18px; display: flex; align-items: center; gap: 14px;
+  }
+  .chapter-title::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(90deg, rgba(201,147,42,0.35), transparent);
+  }
+  .chapter p {
+    font-size: 0.97rem; line-height: 1.95; color: #D4C9BC;
+    margin-bottom: 16px; text-align: justify; hyphens: auto;
+  }
+  .chapter p:last-child { margin-bottom: 0; }
+
+  /* SKILLS GRID — seulement 2 cartes */
+  .skills-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px;
+  }
+  .skill-card {
+    border: 1px solid rgba(192,21,42,0.25); border-radius: 4px;
+    padding: 22px 24px; background: rgba(192,21,42,0.04);
+    position: relative; overflow: hidden;
+  }
+  .skill-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%; background: var(--crimson);
+  }
+  .skill-name {
+    font-family: 'Cinzel', serif; font-size: 0.88rem; font-weight: 700;
+    color: var(--white); margin-bottom: 8px; letter-spacing: 0.06em;
+  }
+  .skill-desc { font-size: 0.83rem; color: var(--mist); line-height: 1.7; }
+
+  /* BLOCKQUOTE POURQUOI */
+  .why-block {
+    border-left: 3px solid var(--crimson);
+    padding: 28px 32px;
+    background: rgba(192,21,42,0.04);
+    border-radius: 0 4px 4px 0;
+  }
+  .why-block p {
+    font-size: 0.97rem; line-height: 1.95; color: #D4C9BC;
+    margin-bottom: 16px; text-align: justify;
+  }
+  .why-block p:last-child { margin-bottom: 0; }
+
+  /* DIVIDERS */
+  .full-rule {
+    max-width: 860px; margin: 0 auto; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(192,21,42,0.3), transparent);
+    position: relative; z-index: 1;
+  }
+  .sep { text-align: center; margin: 40px 0; color: var(--crimson); opacity: 0.4; font-size: 1.2rem; letter-spacing: 1em; }
+
+  /* FOOTER */
+  footer { position: relative; z-index: 1; text-align: center; padding: 60px 20px 48px; border-top: 1px solid rgba(192,21,42,0.15); }
+  .footer-spiral { font-size: 3rem; line-height: 1; margin-bottom: 20px; opacity: 0.3; color: var(--crimson); }
+  .footer-name { font-family: 'Cinzel Decorative', serif; font-size: 1.1rem; color: var(--white); margin-bottom: 8px; letter-spacing: 0.08em; }
+  .footer-thanks { font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.35em; color: var(--mist); text-transform: uppercase; margin-bottom: 24px; }
+  .footer-meta { font-size: 0.75rem; color: rgba(155,140,128,0.5); letter-spacing: 0.1em; }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media(max-width:600px){
+    .skills-grid { grid-template-columns: 1fr; }
+    .identity-grid { grid-template-columns: 1fr 1fr; }
+    .why-block { padding: 20px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <svg class="hero-spiral" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M100 100 m0,-90 a90,90 0 1,1 -0.1,0" stroke="#C0152A" stroke-width="0.6" fill="none"/>
+    <path d="M100 100 m0,-72 a72,72 0 1,1 -0.1,0" stroke="#C0152A" stroke-width="0.6" fill="none"/>
+    <path d="M100 100 m0,-54 a54,54 0 1,1 -0.1,0" stroke="#C0152A" stroke-width="0.6" fill="none"/>
+    <path d="M100 100 m0,-36 a36,36 0 1,1 -0.1,0" stroke="#C0152A" stroke-width="0.6" fill="none"/>
+    <path d="M100 100 m0,-18 a18,18 0 1,1 -0.1,0" stroke="#C0152A" stroke-width="0.6" fill="none"/>
+    <line x1="100" y1="10" x2="100" y2="190" stroke="#C0152A" stroke-width="0.3" opacity="0.5"/>
+    <line x1="10" y1="100" x2="190" y2="100" stroke="#C0152A" stroke-width="0.3" opacity="0.5"/>
+    <line x1="27" y1="27" x2="173" y2="173" stroke="#C0152A" stroke-width="0.3" opacity="0.3"/>
+    <line x1="173" y1="27" x2="27" y2="173" stroke="#C0152A" stroke-width="0.3" opacity="0.3"/>
+  </svg>
+  <p class="clan-tag">Clan Uzumaki · Konoha · Candidature RP</p>
+  <h1><span>Daemon</span> Uzumaki</h1>
+  <p class="hero-sub">Genin de Konoha · Katon &amp; Fūton · 13 ans</p>
+  <div class="hero-divider"></div>
+  <div class="hero-badges">
+    <span class="badge">MC : rimojin</span>
+    <span class="badge">Discord : Rimojin_way</span>
+    <span class="badge">Village : Konoha</span>
+  </div>
+  <span class="scroll-hint">↓ Défiler pour lire</span>
+</div>
+
+<!-- 1. IDENTITÉ -->
+<div class="full-rule"></div>
+<section class="reveal">
+  <span class="section-eyebrow">Dossier shinobi</span>
+  <h2 class="section-title">Informations Générales</h2>
+  <div class="section-rule"></div>
+  <div class="identity-grid">
+    <div class="id-cell"><div class="id-label">Pseudo MC</div><div class="id-value">rimojin</div></div>
+    <div class="id-cell"><div class="id-label">Discord</div><div class="id-value">Rimojin_way</div></div>
+    <div class="id-cell"><div class="id-label">Prénom RP</div><div class="id-value">Daemon</div></div>
+    <div class="id-cell"><div class="id-label">Nom de clan</div><div class="id-value">Uzumaki</div></div>
+    <div class="id-cell"><div class="id-label">Âge</div><div class="id-value">13 ans</div></div>
+    <div class="id-cell"><div class="id-label">Village</div><div class="id-value">Konoha</div></div>
+    <div class="id-cell"><div class="id-label">Rang actuel</div><div class="id-value">Genin</div></div>
+    <div class="id-cell"><div class="id-label">Spécialité</div><div class="id-value">Katon · Fūton</div></div>
+  </div>
+</section>
+
+<!-- 2. HISTOIRE -->
+<div class="full-rule"></div>
+<section class="reveal">
+  <span class="section-eyebrow">Lore</span>
+  <h2 class="section-title">Histoire de Daemon</h2>
+  <div class="section-rule"></div>
+
+  <div class="chapter">
+    <div class="chapter-title">Les premières années</div>
+    <p>
+      Daemon est né à Konoha par un soir d'automne tardif, dans une famille Uzumaki qui avait depuis longtemps troqué les grandes épopées du clan contre une vie plus discrète au sein du village. Son père, Rein, était chunin — pas le plus brillant de sa génération, mais fiable, rigoureux, le genre de ninja sur lequel les autres comptent sans se poser de question. Sa mère, Sera, était une ancienne kunoichi reconvertie dans les soins médicaux traditionnels après une blessure qui avait mis fin à sa carrière plus tôt que prévu. Ensemble, ils formaient un foyer simple, sans fla-fla, où la discipline et le respect du nom Uzumaki étaient des valeurs transmises naturellement, sans discours.
+    </p>
+    <p>
+      Daemon a grandi dans cet environnement avec une certaine facilité. Il n'était pas le gamin le plus expressif du quartier, mais il observait tout, retenait tout. Très tôt, son père lui a appris les bases du contrôle du chakra en dehors de l'Académie, pas pour le pousser à devenir quelqu'un d'exceptionnel, mais parce que selon lui, un Uzumaki qui ne maîtrise pas son chakra est un Uzumaki qui se perd. Cette phrase, Daemon l'a intégrée sans même s'en rendre compte.
+    </p>
+  </div>
+
+  <div class="chapter">
+    <div class="chapter-title">L'Académie</div>
+    <p>
+      Il entre à l'Académie de Konoha à neuf ans. Les premières années sont correctes sans être spectaculaires. Il suit, il assimile, il progresse à son rythme. Ce qui marque ses senseis, c'est surtout sa régularité — il ne rate jamais un entraînement, ne rend jamais un exercice bâclé, même quand les autres commencent à relâcher la pression. Pas ambitieux dans l'affichage, mais rarement en dessous de ce qu'on attend de lui.
+    </p>
+    <p>
+      C'est vers ses onze ans que ses affinités élémentaires se révèlent, lors d'un exercice de chakra standard. La feuille qu'il tient se met à brûler sur un bord et à se déchirer sous une rafale de vent sur l'autre, en même temps. Katon et Fūton, simultanément, sans qu'il l'ait cherché. Le sensei responsable de l'exercice reste quelques secondes sans rien dire, puis note quelque chose dans son registre. Daemon, lui, ramasse juste les cendres et retourne s'asseoir.
+    </p>
+  </div>
+
+  <div class="chapter">
+    <div class="chapter-title">L'examen de sortie</div>
+    <p>
+      L'examen de sortie de l'Académie arrive quand Daemon a douze ans. Trois épreuves réparties sur deux jours, devant un jury de jonins chargés d'évaluer si les candidats sont réellement prêts à endosser le rang de genin.
+    </p>
+    <p>
+      La première épreuve porte sur les techniques fondamentales : Kawarimi no Jutsu, Henge no Jutsu et le Bunshin no Jutsu. Daemon exécute les deux premières sans accroc. C'est le Bunshin qui lui pose problème — ses clones manquent de consistance au premier essai, trop de chakra injecté trop vite, une tendance qu'il a depuis toujours avec ses réserves naturellement importantes. Il reprend sa respiration, régule, et réussit au second passage. Pas brillant, mais propre. Le jury note sans commenter.
+    </p>
+    <p>
+      La deuxième épreuve est un combat à mains nues contre un autre candidat, supervisé et arrêté avant toute blessure sérieuse. Daemon tombe sur un garçon plus grand que lui, plus costaud, qui mise tout sur la force brute. Le premier échange tourne en faveur de son adversaire, qui le pousse hors de la zone de combat d'une frappe au torse. Daemon encaisse, reprend sa position, et décide de changer d'approche. Il cesse de répondre frontalement et commence à lire les habitudes de son adversaire — l'épaule droite qui se baisse une fraction de seconde avant chaque attaque, le poids toujours porté sur la jambe gauche. Au bout de quelques échanges, il place un contre-timing propre et immobilise son adversaire au sol. Victoire par soumission. Courte, sans éclat, mais méritée.
+    </p>
+    <p>
+      La troisième épreuve est théorique : analyse d'un scénario tactique fictif, réponse écrite. Daemon n'est pas à l'aise avec l'exercice au sens où il préfère toujours l'action à la rédaction, mais il répond de manière structurée, en expliquant ses choix clairement. Sa réponse n'est pas la plus créative du groupe, mais elle est solide et cohérente du début à la fin.
+    </p>
+    <p>
+      Le verdict tombe le lendemain matin. Son nom figure sur la liste des promus. Il n'exprime pas grand-chose sur le moment — il hoche simplement la tête, range la convocation dans sa poche et rentre chez lui prévenir ses parents. C'est sa mère qui réagit le plus, les yeux brillants. Son père lui serre l'épaule une seconde sans rien dire. Ce silence-là, Daemon le comprend mieux que n'importe quel discours.
+    </p>
+  </div>
+
+  <div class="chapter">
+    <div class="chapter-title">Aujourd'hui</div>
+    <p>
+      Genin depuis quelques semaines, Daemon s'installe dans ce nouveau rôle avec la même tranquillité appliquée qui le caractérise. Il fait ses missions, écoute, observe. Il commence à sentir que le monde shinobi réel est bien plus large et imprévisible que ce que l'Académie lui avait montré. Cette réalité ne l'effraie pas — elle l'intéresse.
+    </p>
+  </div>
+</section>
+
+<!-- 3. MENTAL -->
+<div class="full-rule"></div>
+<section class="reveal">
+  <span class="section-eyebrow">Psychologie</span>
+  <h2 class="section-title">Description Mentale</h2>
+  <div class="section-rule"></div>
+  <div class="chapter">
+    <div class="chapter-title">Qui est Daemon</div>
+    <p>
+      Daemon est quelqu'un de difficile à cerner au premier abord. Il parle peu, sourit rarement dans les interactions superficielles, et donne l'impression d'être toujours légèrement en retrait — présent, mais pas vraiment là. En réalité, il observe. Il a cette habitude de regarder les gens avant de leur parler, de repérer leurs petites manies, leurs contradictions, ce qu'ils ne disent pas. Ce n'est pas de la méfiance à proprement parler, plutôt une façon naturelle de fonctionner. Il préfère comprendre quelqu'un avant de s'y investir, et ça lui a parfois valu d'être perçu comme distant ou arrogant — une réputation qu'il ne cherche ni à construire ni à corriger. Sous cette surface calme, il y a quelque chose de bien plus intense : une ambition qui ne se montre pas en public, une forme d'exigence personnelle assez élevée qui le pousse à recommencer jusqu'à ce que ce soit bon, même quand personne ne regarde. Il n'a pas besoin d'être reconnu pour travailler — c'est peut-être ce qui le distingue le plus de beaucoup de ses pairs. Il porte le nom Uzumaki avec sérieux, sans en faire un étendard, mais c'est une ligne intérieure qu'il ne franchit pas : il ne se permettra pas de le déshonorer par la paresse ou la lâcheté. Son plus grand défaut, c'est probablement de trop intérioriser. Quand quelque chose le ronge ou le freine, il tourne le problème dans sa tête seul plutôt que d'en parler, et ça peut le bloquer là où un mot posé à la bonne personne aurait suffi. Ce n'est pas de l'orgueil — c'est juste qu'il n'a pas encore vraiment appris à faire confiance à quelqu'un au point de s'ouvrir vraiment.
+    </p>
+  </div>
+</section>
+
+<!-- 4. PHYSIQUE -->
+<div class="full-rule"></div>
+<section class="reveal">
+  <span class="section-eyebrow">Apparence</span>
+  <h2 class="section-title">Description Physique</h2>
+  <div class="section-rule"></div>
+  <div class="chapter">
+    <div class="chapter-title">Ce que l'on voit</div>
+    <p>
+      Daemon n'est pas le genre de personne qui attire immédiatement l'attention dans une foule. Il est de taille moyenne pour son âge, avec une silhouette svelte encore en construction — les épaules commencent à se dessiner, mais il reste quelqu'un de léger, taillé pour la vitesse plutôt que pour la force brute.
+    </p>
+    <p>
+      Ses cheveux sont d'un brun-roux foncé, légèrement désordonnés sans être négligés. Selon la lumière, ils tirent parfois vers le cuivré, ce qui trahit sans détour l'héritage Uzumaki. Ses yeux sont peut-être ce qui surprend le plus : un bleu-vert presque turquoise, clair et vif, qui contraste avec le reste de sa palette sombre. Un regard qui donne l'impression qu'il vous observe même quand il semble regarder ailleurs.
+    </p>
+    <p>
+      Côté tenue, il porte une veste à col montant rouge profond sur un sous-vêtement sombre, avec un large ceinturon rouge qui marque sa taille. Le bas est simple : un pantalon gris anthracite légèrement ajusté, fonctionnel. Rien d'extravagant. Il n'a pas besoin d'en faire plus visuellement — il préfère qu'on retienne ce qu'il fait plutôt que ce qu'il porte.
+    </p>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-name">🔥 Katon — Libération du Feu</div>
+      <div class="skill-desc">Son élément primaire. Daemon génère des flammes intenses nourries par un chakra naturellement abondant. Ses techniques Katon sont directes et percutantes, faites pour dominer l'espace et contraindre l'adversaire à reculer.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-name">🌬️ Fūton — Libération du Vent</div>
+      <div class="skill-desc">Son élément secondaire, plus subtil. Il s'en sert pour amplifier ses flammes, créer des angles inattendus ou couper à distance. Combiné au Katon, il peut produire des techniques d'une puissance bien au-dessus de son rang.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. POURQUOI CE CLAN & CE VILLAGE -->
+<div class="full-rule"></div>
+<section class="reveal">
+  <span class="section-eyebrow">Motivation</span>
+  <h2 class="section-title">Pourquoi ce Clan &amp; ce Village</h2>
+  <div class="section-rule"></div>
+  <div class="why-block">
+    <p>
+      Le village de Konoha est un village assez particulier dans sa manière d'être, il y a un développement de RP qui peut être très appréciable. Mon but dans ce village est de développer mon RP au mieux, en essayant d'apprécier le village naturellement. C'est également un village que j'ai eu l'occasion de faire deux fois déjà, j'avais particulièrement apprécié celui-là.
+    </p>
+    <p>
+      Je n'ai pas pu voir à quoi ressemblait le RP du clan Uzumaki, cependant je pense que ce serait une bonne expérience de le découvrir. En espérant trouver mon bonheur dans celui-ci.
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="full-rule"></div>
+<footer>
+  <div class="footer-spiral">🌀</div>
+  <div class="footer-name">Daemon Uzumaki</div>
+  <div class="footer-thanks">Merci d'avoir pris le temps de lire cette candidature</div>
+  <div class="sep">· · ·</div>
+  <div class="footer-meta">rimojin · Rimojin_way · Konoha · RP Naruto Minecraft</div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){ e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
